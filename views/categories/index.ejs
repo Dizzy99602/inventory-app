@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Categories</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>All Categories</h1>
+
+    <ul>
+      <% categories.forEach(category => { %>
+      <li>
+        <a href="/categories/<%= category.id %>"><%= category.name %></a>
+      </li>
+      <% }) %>
+    </ul>
+
+    <a href="/categories/new">+ Add New Category</a>
+    <br /><a href="/">⬅ Back to Home</a>
+  </body>
+</html>

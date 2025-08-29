@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= item.name %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <h1>Item: <%= item.name %></h1>
+    <p><%= item.description %></p>
+    <p>Quantity: <%= item.quantity %></p>
+    <p>Price: ₹<%= item.price %></p>
+    <p>
+      Category:
+      <a href="/categories/<%= item.category_id %>"
+        ><%= item.category_name %></a
+      >
+    </p>
+
+    <a href="/items/<%= item.id %>/edit">Edit Item</a>
+
+    <form
+      action="/items/<%= item.id %>?_method=DELETE"
+      method="POST"
+      style="margin-top: 1rem"
+    >
+      <label for="admin_password">Admin Password:</label>
+      <input type="password" name="admin_password" required />
+      <button type="submit">Delete Item</button>
+    </form>
+
+    <br /><a href="/items">⬅ Back to Items</a>
+  </body>
+</html>
